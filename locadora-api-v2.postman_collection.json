@@ -1,0 +1,155 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "Locadora de Veículos API",
+    "description": "Coleção completa de requisições para testar os endpoints de Veículos e Locações da API Locadora.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Veículos",
+      "item": [
+        {
+          "name": "Cadastrar Veículo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelo\": \"Toyota Corolla\",\n  \"placa\": \"ABC-1234\",\n  \"valorDiaria\": 150.00\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/veiculos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "veiculos"
+              ]
+            },
+            "description": "Cadastra um novo veículo na frota."
+          }
+        },
+        {
+          "name": "Listar Veículos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/veiculos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "veiculos"
+              ]
+            },
+            "description": "Lista todos os veículos cadastrados."
+          }
+        },
+        {
+          "name": "Buscar Veículo por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/veiculos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "veiculos",
+                "1"
+              ]
+            },
+            "description": "Busca um veículo específico pelo seu ID."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Locações",
+      "item": [
+        {
+          "name": "Realizar Locação",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"veiculoId\": 1,\n  \"nomeCliente\": \"João Silva\",\n  \"dias\": 3\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/locacoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "locacoes"
+              ]
+            },
+            "description": "Realiza o aluguel de um veículo disponível."
+          }
+        },
+        {
+          "name": "Listar Locações",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/locacoes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "locacoes"
+              ]
+            },
+            "description": "Lista todas as locações registradas."
+          }
+        },
+        {
+          "name": "Devolver Veículo",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/locacoes/1/devolver",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "locacoes",
+                "1",
+                "devolver"
+              ]
+            },
+            "description": "Registra a devolução do veículo e encerra a locação."
+          }
+        }
+      ]
+    }
+  ]
+}
