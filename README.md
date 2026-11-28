@@ -20,7 +20,7 @@ Antes de começar, certifique-se de ter instalado e ativo em sua máquina:
 ### 1. Clonar o repositório
 ```bash
 git clone https://github.com/JoaoPedroDelguingaro/locadora-veiculos-api.git
-cd locadora-api
+cd locadora-veiculos-api
 ```
 
 ### 2. Construir e subir os containers (API + PostgreSQL)
