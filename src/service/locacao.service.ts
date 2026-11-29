@@ -1,8 +1,13 @@
 import { BadRequestException, Inject, Injectable, NotFoundException } from "@nestjs/common";
+import { Locacao } from "src/domain/entities/locacao";
 import type { ILocacaoRepository } from "../domain/repositories/ILocacaoRepository";
 import type { IVeiculoRepository } from "../domain/repositories/IVeiculoRepository";
-import { CriarLocacaoDto } from "../presentation/dtos/cria-locacao.dto";
-import { LocacaoDto } from "../presentation/dtos/locacao.dto";
+
+export type DadosLocacaoDto = {
+    veiculoId: number;
+    nomeCliente: string;
+    dias: number;
+}
 
 @Injectable()
 export class LocacaoService {
@@ -13,38 +18,38 @@ export class LocacaoService {
         private readonly veiculoRepository: IVeiculoRepository,
     ) { }
 
-    async alugar(dto: CriarLocacaoDto): Promise<LocacaoDto> {
-        const veiculo = await this.veiculoRepository.buscarPorId(dto.veiculoId);
+    async alugar(dados: DadosLocacaoDto): Promise<Locacao> {
+        const veiculo = await this.veiculoRepository.buscarPorId(dados.veiculoId);
         if (!veiculo) {
-            throw new NotFoundException(`Veículo ${dto.veiculoId} não existe`);
+            throw new NotFoundException(`Veículo ${dados.veiculoId} não existe`);
         }
 
         if (!veiculo.disponivel) {
             throw new BadRequestException('Este veículo já está alugado');
         }
 
-        const valorTotal = Number(veiculo.valorDiaria) * dto.dias;
+        const valorTotal = Number(veiculo.valorDiaria) * dados.dias;
 
         veiculo.disponivel = false;
         await this.veiculoRepository.salvar(veiculo);
 
         const locacao = await this.locacaoRepository.salvar({
-            veiculoId: dto.veiculoId,
-            nomeCliente: dto.nomeCliente,
-            dias: dto.dias,
+            veiculoId: dados.veiculoId,
+            nomeCliente: dados.nomeCliente,
+            dias: dados.dias,
             valorTotal,
             ativa: true,
         });
 
-        return new LocacaoDto(locacao);
+        return locacao;
     }
 
-    async listar(): Promise<LocacaoDto[]> {
+    async listar(): Promise<Locacao[]> {
         const locacoes = await this.locacaoRepository.listar();
-        return locacoes.map((l) => new LocacaoDto(l));
+        return locacoes;
     }
 
-    async devolver(id: number): Promise<LocacaoDto> {
+    async devolver(id: number): Promise<Locacao> {
         const locacao = await this.locacaoRepository.buscarPorId(id);
         if (!locacao) {
             throw new NotFoundException(`Locação ${id} não existe`);
@@ -62,8 +67,6 @@ export class LocacaoService {
             veiculo.disponivel = true;
             await this.veiculoRepository.salvar(veiculo);
         }
-
-        return new LocacaoDto(locacaoAtualizada)
+        return locacaoAtualizada;
     }
-
 }

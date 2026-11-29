@@ -9,16 +9,19 @@ export class LocacaoController{
 
     @Post()
     async alugar(@Body() dto: CriarLocacaoDto): Promise<LocacaoDto>{
-        return this.service.alugar(dto);
+        const locacao = await this.service.alugar(dto);
+        return new LocacaoDto(locacao)
     }
 
     @Get()
     async listar(): Promise<LocacaoDto[]>{
-        return this.service.listar();
+        const locacoes = await this.service.listar();
+        return locacoes.map((l) => new LocacaoDto(l));
     }
 
     @Put(':id/devolver')
     async devolver(@Param('id', ParseIntPipe) id: number): Promise<LocacaoDto>{
-        return this.service.devolver(id);
+        const locacao = await this.service.devolver(id);
+        return new LocacaoDto(locacao)
     }
 }

@@ -9,16 +9,19 @@ export class VeiculoController{
 
     @Post()
     async criar(@Body() dto: CriarVeiculoDto): Promise<VeiculoDto> {
-        return await this.service.criarVeiculo(dto);
+        const veiculo = await this.service.criarVeiculo(dto);
+        return new VeiculoDto(veiculo);
     }
 
     @Get()
     async listar(): Promise<VeiculoDto[]> {
-        return await this.service.listar();
+        const veiculos = await this.service.listar();
+        return veiculos.map((v) => new VeiculoDto(v))
     }
 
     @Get(':id')
     async buscar(@Param('id', ParseIntPipe) id: number): Promise<VeiculoDto> {
-        return await this.service.buscar(id);
+        const veiculo = await this.service.buscar(id);
+        return new VeiculoDto(veiculo);
     }
 }

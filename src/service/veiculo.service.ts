@@ -1,36 +1,41 @@
 import { ConflictException, Inject, Injectable, NotFoundException } from "@nestjs/common";
+import { Veiculo } from "src/domain/entities/veiculo";
 import type { IVeiculoRepository } from "../domain/repositories/IVeiculoRepository";
-import { CriarVeiculoDto } from "../presentation/dtos/cria-veiculo";
-import { VeiculoDto } from "../presentation/dtos/veiculo.dto";
+
+export type DadosCriarVeiculo = {
+    modelo: string;
+    placa: string;
+    valorDiaria: number;
+};
 
 @Injectable()
-export class VeiculoService{
+export class VeiculoService {
     constructor(
         @Inject('IVeiculoRepository')
         private readonly repository: IVeiculoRepository
-    ){}
+    ) {}
 
-    async criarVeiculo(dto: CriarVeiculoDto): Promise<VeiculoDto> {
-        const placaLimpa = dto.placa.trim().toUpperCase();
+    async criarVeiculo(dados: DadosCriarVeiculo): Promise<Veiculo> {
+        const placaLimpa = dados.placa.trim().toUpperCase();
 
         const veiculoExistente = await this.repository.buscarPorPlaca(placaLimpa);
         if (veiculoExistente) {
             throw new ConflictException(`Já existe um veículo cadastrado com a placa: ${placaLimpa}`);
         }
-        const veiculo = await this.repository.salvar({ ...dto, placa: placaLimpa});
-        return new VeiculoDto(veiculo);
+        const veiculo = await this.repository.salvar({ ...dados, placa: placaLimpa });
+        return veiculo;
     }
 
-    async listar(): Promise<VeiculoDto[]> {
+    async listar(): Promise<Veiculo[]> {
         const veiculos = await this.repository.listar();
-        return veiculos.map((v) => new VeiculoDto(v));
+        return veiculos;
     }
 
-    async buscar(id: number): Promise<VeiculoDto> {
+    async buscar(id: number): Promise<Veiculo> {
         const veiculo = await this.repository.buscarPorId(id);
         if (!veiculo) {
             throw new NotFoundException(`Veículo do código: ${id} não existe`);
         }
-        return new VeiculoDto(veiculo);
+        return veiculo;
     }
 }
