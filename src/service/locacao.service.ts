@@ -1,5 +1,5 @@
 import { BadRequestException, Inject, Injectable, NotFoundException } from "@nestjs/common";
-import { Locacao } from "src/domain/entities/locacao";
+import { Locacao } from "../domain/entities/locacao";
 import type { ILocacaoRepository } from "../domain/repositories/ILocacaoRepository";
 import type { IVeiculoRepository } from "../domain/repositories/IVeiculoRepository";
 

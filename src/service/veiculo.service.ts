@@ -1,5 +1,5 @@
 import { ConflictException, Inject, Injectable, NotFoundException } from "@nestjs/common";
-import { Veiculo } from "src/domain/entities/veiculo";
+import { Veiculo } from "../domain/entities/veiculo";
 import type { IVeiculoRepository } from "../domain/repositories/IVeiculoRepository";
 
 export type DadosCriarVeiculo = {
